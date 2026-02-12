@@ -1,0 +1,85 @@
+// Load users from database
+function fetchUsers() {
+    fetch('/fetch-users')
+        .then(res => res.json())
+        .then(users => {
+            let table = document.getElementById('userTable');
+            table.innerHTML = '';
+
+            users.forEach(user => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>******</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" onclick="editUser(${user.id}, '${user.name}', '${user.email}')">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteUser(${user.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+}
+
+// Add / Update user
+document.getElementById('userForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let id = document.getElementById('userId').value;
+    let url = id ? `/update-user/${id}` : '/store-user';
+
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        resetForm();
+        fetchUsers();
+    });
+});
+
+// Edit user
+function editUser(id, name, email) {
+    document.getElementById('userId').value = id;
+    document.getElementById('name').value = name;
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = '';
+}
+
+// Delete user
+function deleteUser(id) {
+    if (!confirm('Are you sure?')) return;
+
+    fetch(`/delete-user/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        fetchUsers();
+    });
+}
+
+// Reset form
+function resetForm() {
+    document.getElementById('userId').value = '';
+    document.getElementById('userForm').reset();
+}
+
+// Load users on page load
+fetchUsers();

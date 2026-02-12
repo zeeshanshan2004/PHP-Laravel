@@ -1,0 +1,21 @@
+body {
+    background: #f4f6f9;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.table {
+    background: white;
+}
+
+.btn {
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    h3 {
+        font-size: 20px;
+    }
+}

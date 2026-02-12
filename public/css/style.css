@@ -1,0 +1,77 @@
+body {
+    background: #f5f7fb;
+}
+
+input {
+    border-radius: 5px;
+}
+
+button {
+    border-radius: 5px;
+}
+/* ===== EDIT PAGE ===== */
+.edit-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* Inputs */
+.edit-card .form-control {
+    height: 46px;
+    border-radius: 10px;
+    padding-left: 14px;
+    border: 1px solid #d1d5db;
+}
+
+.edit-card .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,.2);
+}
+
+/* Buttons */
+.edit-card .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    border-radius: 10px;
+}
+
+.edit-card .btn-secondary {
+    border-radius: 10px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .edit-card {
+        margin: 20px;
+        padding: 24px;
+    }
+}
+/* body {
+    background-color: #f4f6f9;
+} */
+
+.edit-card {
+    margin-top: 80px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+.card-header {
+    background-color: #0d6efd;
+    color: white;
+}
+.card img {
+    border-radius: 50%;
+}
